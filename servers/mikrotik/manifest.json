@@ -14,8 +14,8 @@
     "type": "git",
     "url": "https://github.com/RexGuard/MikroTik-MCP"
   },
-  "homepage": "https://github.com/RexGuard/MikroTik-MCP",
-  "documentation": "https://github.com/RexGuard/MikroTik-MCP#readme",
+  "homepage": "https://github.com/RexGuard/MikroTik-MCP/tree/main/servers/mikrotik",
+  "documentation": "https://github.com/RexGuard/MikroTik-MCP/tree/main/servers/mikrotik#readme",
   "support": "https://github.com/RexGuard/MikroTik-MCP/issues",
   "icon": "icon.png",
   "server": {

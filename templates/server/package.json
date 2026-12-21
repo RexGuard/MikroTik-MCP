@@ -1,0 +1,33 @@
+{
+  "name": "__NAME__-mcp",
+  "version": "0.1.0",
+  "description": "__TITLE__ MCP server: let Claude and other AI assistants work with __TITLE__",
+  "main": "dist/src/index.js",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "__NAME__-mcp": "dist/src/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "start": "node dist/src/index.js",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.76"
+  },
+  "files": [
+    "dist/src",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RexGuard/MikroTik-MCP.git",
+    "directory": "servers/__NAME__"
+  }
+}

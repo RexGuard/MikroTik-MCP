@@ -1,0 +1,59 @@
+{
+  "name": "mikrotik-mcp",
+  "version": "0.2.0",
+  "description": "MikroTik MCP server: let Claude and other AI assistants monitor and configure MikroTik RouterOS routers via the REST API (v7) or binary API (v6/v7)",
+  "main": "dist/src/index.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "start": "node dist/src/index.js",
+    "prepare": "npm run build",
+    "build:mcpb": "node scripts/build-mcpb.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "mikrotik",
+    "routeros",
+    "routeros-api",
+    "routeros-rest-api",
+    "winbox",
+    "router",
+    "network-automation",
+    "firewall",
+    "claude",
+    "claude-desktop",
+    "claude-code",
+    "ai",
+    "llm",
+    "cursor"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.76"
+  },
+  "type": "module",
+  "bin": {
+    "mikrotik-mcp": "dist/src/index.js"
+  },
+  "files": [
+    "dist/src",
+    "README.md",
+    "LICENSE",
+    "llms.txt"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RexGuard/MikroTik-MCP.git",
+    "directory": "servers/mikrotik"
+  },
+  "homepage": "https://github.com/RexGuard/MikroTik-MCP/tree/main/servers/mikrotik#readme",
+  "bugs": {
+    "url": "https://github.com/RexGuard/MikroTik-MCP/issues"
+  }
+}

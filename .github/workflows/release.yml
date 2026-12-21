@@ -1,9 +1,10 @@
 name: Release
-# Push a tag such as v0.2.0 to publish a GitHub release with the
-# one-click Claude Desktop extension (mikrotik-mcp.mcpb) attached.
+# Each server is released on its own. Push a tag named <server folder>-v<version>,
+# such as mikrotik-v0.2.0, to publish a GitHub release for servers/mikrotik with its
+# one-click Claude Desktop extension (.mcpb) attached.
 on:
   push:
-    tags: ["v*"]
+    tags: ["*-v*"]
 permissions:
   contents: write
 jobs:
@@ -15,12 +16,23 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Find the server for this tag
+        id: server
+        run: |
+          name="${GITHUB_REF_NAME%-v*}"
+          version="${GITHUB_REF_NAME##*-v}"
+          test -f "servers/$name/package.json" || { echo "No servers/$name for tag $GITHUB_REF_NAME"; exit 1; }
+          echo "dir=servers/$name" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - run: npm ci
-      - run: npm test
-      - name: Check the tag matches package.json
-        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
-      - run: npm run build:mcpb
+      - run: npm test --workspace ${{ steps.server.outputs.dir }}
+      - name: Check the tag matches the server's package.json
+        run: test "$(node -p 'require("./${{ steps.server.outputs.dir }}/package.json").version')" = "${{ steps.server.outputs.version }}"
+      - run: npm run build:mcpb --workspace ${{ steps.server.outputs.dir }} --if-present
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" build/mikrotik-mcp.mcpb --title "$GITHUB_REF_NAME" --generate-notes
+        run: |
+          shopt -s nullglob
+          gh release create "$GITHUB_REF_NAME" ${{ steps.server.outputs.dir }}/build/*.mcpb \
+            --title "$GITHUB_REF_NAME" --generate-notes

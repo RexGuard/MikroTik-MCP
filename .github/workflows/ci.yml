@@ -5,6 +5,7 @@ on:
   pull_request:
 jobs:
   test:
+    # Builds and tests every server under servers/.
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -18,8 +19,9 @@ jobs:
       - run: npm ci
       - run: npm test
 
-  extension:
-    # Builds the Claude Desktop extension so every PR has an installable .mcpb to try.
+  extensions:
+    # Builds the Claude Desktop extension (.mcpb) of every server that has one,
+    # so every PR has installable files to try.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,8 +30,22 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build:mcpb
+      - run: npm run build:mcpb --workspaces --if-present
       - uses: actions/upload-artifact@v4
         with:
-          name: mikrotik-mcp-extension
-          path: build/mikrotik-mcp.mcpb
+          name: claude-desktop-extensions
+          path: servers/*/build/*.mcpb
+
+  template:
+    # Makes sure `npm run new-server` still produces a server that builds and passes its test.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run new-server -- ci-example "CI Example"
+      - run: npm install --no-audit --no-fund
+      - run: npm test --workspace servers/ci-example

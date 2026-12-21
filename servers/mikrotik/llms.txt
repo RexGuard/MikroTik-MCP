@@ -3,9 +3,9 @@
 > Open-source Model Context Protocol (MCP) server that lets Claude and other AI assistants monitor and configure MikroTik RouterOS routers through the RouterOS REST API (v7) or binary API (v6/v7). TypeScript, Node.js 20+, MIT license.
 
 Key facts:
-- Repository: https://github.com/RexGuard/MikroTik-MCP
-- Install for Claude Desktop: download mikrotik-mcp.mcpb from https://github.com/RexGuard/MikroTik-MCP/releases/latest, double-click, enter router address, port, user name and password
-- Install for Claude Code / other clients: `npx -y github:RexGuard/MikroTik-MCP` with MIKROTIK_HOST, MIKROTIK_PORT, MIKROTIK_USERNAME, MIKROTIK_PASSWORD (the npm package named mikrotik-mcp is an unrelated project)
+- Repository: https://github.com/RexGuard/MikroTik-MCP (folder servers/mikrotik; the repository holds several MCP servers)
+- Install for Claude Desktop: download mikrotik-mcp.mcpb from the newest mikrotik-v release at https://github.com/RexGuard/MikroTik-MCP/releases?q=mikrotik-v&expanded=true, double-click, enter router address, port, user name and password
+- Install for Claude Code / other clients: `npx -y -p github:RexGuard/MikroTik-MCP mikrotik-mcp` with MIKROTIK_HOST, MIKROTIK_PORT, MIKROTIK_USERNAME, MIKROTIK_PASSWORD (the npm package named mikrotik-mcp is an unrelated project)
 - Transports: REST API over HTTPS (RouterOS 7.1+), binary API on ports 8728/8729 (RouterOS 6 and 7); chosen automatically from the port. WinBox port 8291 is not supported
 - Clients: Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, any MCP client (stdio)
 - Safety: read-only mode (MIKROTIK_READ_ONLY=true), per-device readOnly, destructive tools annotated, reboot requires confirm=true
@@ -14,8 +14,8 @@ Key facts:
 
 ## Docs
 
-- [README](https://github.com/RexGuard/MikroTik-MCP/blob/main/README.md): install, router preparation, configuration, Claude setup, FAQ
-- [Example multi-device config](https://github.com/RexGuard/MikroTik-MCP/blob/main/examples/devices.example.json)
+- [README](https://github.com/RexGuard/MikroTik-MCP/blob/main/servers/mikrotik/README.md): install, router preparation, configuration, Claude setup, FAQ
+- [Example multi-device config](https://github.com/RexGuard/MikroTik-MCP/blob/main/servers/mikrotik/examples/devices.example.json)
 
 ## Tools
 
