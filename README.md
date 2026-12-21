@@ -1,4 +1,4 @@
-# Make MCP: MCP servers for Claude and other AI assistants
+# MCP Maker: MCP servers for Claude and other AI assistants
 
 [![CI](https://github.com/RexGuard/MikroTik-MCP/actions/workflows/ci.yml/badge.svg)](https://github.com/RexGuard/MikroTik-MCP/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)

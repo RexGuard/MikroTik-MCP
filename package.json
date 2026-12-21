@@ -1,5 +1,5 @@
 {
-  "name": "make-mcp",
+  "name": "mcp-maker",
   "version": "0.0.0",
   "private": true,
   "description": "A collection of Model Context Protocol (MCP) servers that connect Claude and other AI assistants to real-world systems, starting with MikroTik RouterOS",
